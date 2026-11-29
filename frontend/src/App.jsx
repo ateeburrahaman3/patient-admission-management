@@ -56,12 +56,13 @@ function App(){
 
 
     function handlePatientAdded(newPatient){
-        setPatients([...patients,newPatient])
+        setPatients(prevPatients =>
+            [...prevPatients,newPatient]);
     }
 
     function handlePatientUpdated(updatedPatient) {
-        setPatients(
-            patients.map((patient) =>
+        setPatients(prevPatients =>
+            prevPatients.map((patient) =>
                 patient.id === updatedPatient.id
                     ? updatedPatient
                     : patient
@@ -209,7 +210,15 @@ function App(){
 
               </div>
 
-              {loading && <p>Loading patients...</p>}
+              {loading && <p>Loading patients...
+                  **Starting the application server...**
+
+                  Please wait while our backend server is waking up. This may take a few moments because the server is hosted on a free-tier service and may have been inactive.
+
+                  Your application will be ready shortly. Once the server has started, subsequent requests will be processed much faster.
+
+                  Thank you for your patience!</p>}
+
 
               {error && <p>Error: {error}</p>}
 
